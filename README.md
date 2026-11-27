@@ -5,17 +5,23 @@ Enter a city name to see its current temperature, condition, humidity and wind s
 
 Uses the free Open-Meteo API (no API key, no backend).
 
-## How to run
+## Run the website quickly
 
-1. Install Node.js (v18 or newer)
-2. Open this folder in a terminal and run:
+In VS Code, press **Ctrl+Shift+B** (or **Cmd+Shift+B** on macOS).
+This runs the project and opens the website automatically.
+
+If that shortcut does not open the app, open the Command Palette
+(`Ctrl+Shift+P`) and select **Tasks: Run Task**, then choose
+**Start Weather App**.
+
+You can also run it from a terminal:
 
 ```
 npm install
-npm run dev
+npm start
 ```
 
-3. Open the link shown in the terminal (usually http://localhost:5173)
+Open http://localhost:5173 if it does not open automatically.
 
 ## Project structure
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SearchBar from "./components/SearchBar.jsx";
-import WeatherCard from "./components/WeatherCard.jsx";
+import SearchBar from "./SearchBar.jsx";
+import WeatherCard from "./WeatherCard.jsx";
 
 function App() {
   const [city, setCity] = useState("");
