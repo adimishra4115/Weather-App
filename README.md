@@ -1,45 +1,70 @@
-# Weather App (React)
+# Weather App
 
-A simple frontend-only weather app built with React + Vite.
-Enter a city name to see its current temperature, condition, humidity and wind speed.
+A frontend-only React and Vite weather dashboard with city search, current conditions and forecasts.
 
-Uses the free Open-Meteo API (no API key, no backend).
+## Features
 
-## Run the website quickly
+- City autocomplete with keyboard navigation
+- Current weather, 24-hour forecast and 5-day forecast
+- Celsius/Fahrenheit and light/dark settings
+- Saved favorite cities and recent searches
+- Browser geolocation support
+- Shareable city URLs
+- Weather-based backgrounds and responsive layout
 
-In VS Code, press **Ctrl+Shift+B** (or **Cmd+Shift+B** on macOS).
-This runs the project and opens the website automatically.
+## Run
 
-If that shortcut does not open the app, open the Command Palette
-(`Ctrl+Shift+P`) and select **Tasks: Run Task**, then choose
-**Start Weather App**.
-
-You can also run it from a terminal:
-
-```
+```bash
 npm install
-npm start
+npm run dev
 ```
 
-Open http://localhost:5173 if it does not open automatically.
+For a production build:
 
-## Project structure
-
+```bash
+npm run build
 ```
+
+## Folder structure
+
+```text
 src/
-├── main.jsx                 -> entry point, renders App
-├── App.jsx                  -> holds state, fetches weather data
-├── App.css                  -> styling
-└── components/
-    ├── SearchBar.jsx        -> input box + search button
-    └── WeatherCard.jsx      -> displays the weather result
+├── main.jsx
+├── App.jsx
+├── styles/App.css
+├── context/SettingsContext.jsx
+├── hooks/
+│   ├── useLocalStorage.js
+│   ├── useDebounce.js
+│   └── useWeather.js
+├── utils/
+│   ├── api.js
+│   ├── weatherCodes.js
+│   └── format.js
+├── components/
+└── pages/
 ```
 
 ## React concepts used
 
-- Functional components
-- Props (passing data from App to child components)
-- useState hook (city, weather, loading, error)
-- Event handling (onChange, onClick, onKeyDown)
-- Conditional rendering (loading / error / result)
-- Fetching data from an API with async/await
+- Components and props
+- Class component (`ErrorBoundary`)
+- `useState`
+- `useEffect`
+- `useReducer`
+- `useContext`
+- `useRef`
+- `useMemo`
+- `useCallback`
+- Custom hooks: `useWeather`, `useLocalStorage`, and `useDebounce`
+- `React.memo`
+- `React.lazy` and `Suspense`
+- Error boundaries
+- React Router routes, `NavLink`, and `useSearchParams`
+- Controlled forms
+- Event handling
+- Conditional rendering
+- List rendering with keys
+- `localStorage` persistence
+
+Weather and geocoding data comes from the free Open-Meteo APIs. No API key or backend is used.
