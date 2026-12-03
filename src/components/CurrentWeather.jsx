@@ -1,11 +1,10 @@
-import { useSettings, useFavorites } from "../context/SettingsContext.jsx";
+import { useSettings } from "../context/SettingsContext.jsx";
 import { formatTemp, formatLocalTime } from "../utils/format.js";
 import { getWeatherInfo } from "../utils/weatherCodes.js";
 import FavoriteButton from "./FavoriteButton.jsx";
 
 function CurrentWeather({ city, data }) {
   const { unit } = useSettings();
-  const { isFavorite } = useFavorites();
   const current = data.current;
   const info = getWeatherInfo(current.weather_code, current.is_day);
 

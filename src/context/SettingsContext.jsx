@@ -34,13 +34,13 @@ export function SettingsProvider({ children }) {
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useLocalStorage("favorites", []);
 
-  function isFavorite(city) {
+  const isFavorite = useCallback((city) => {
     return favorites.some(
       (item) => item.latitude === city.latitude && item.longitude === city.longitude
     );
-  }
+  }, [favorites]);
 
-  function toggleFavorite(city) {
+  const toggleFavorite = useCallback((city) => {
     setFavorites((current) => {
       const exists = current.some(
         (item) => item.latitude === city.latitude && item.longitude === city.longitude
@@ -51,10 +51,16 @@ export function FavoritesProvider({ children }) {
           )
         : [...current, city];
     });
-  }
+  }, [setFavorites]);
+
+  const value = useMemo(() => ({
+    favorites,
+    isFavorite,
+    toggleFavorite,
+  }), [favorites, isFavorite, toggleFavorite]);
 
   return (
-    <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite }}>
+    <FavoritesContext.Provider value={value}>
       {children}
     </FavoritesContext.Provider>
   );

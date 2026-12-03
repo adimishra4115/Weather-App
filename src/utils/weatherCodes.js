@@ -35,7 +35,8 @@ export function getWeatherInfo(code, isDay = true) {
     emoji: "🌡️",
     theme: "cloudy",
   };
-  return code === 0 && isDay === false
-    ? { ...info, emoji: "🌙" }
-    : info;
+  if (!isDay && [0, 1, 2].includes(code)) {
+    return { ...info, emoji: code === 0 ? "🌙" : "☁️🌙" };
+  }
+  return info;
 }

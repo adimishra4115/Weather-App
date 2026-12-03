@@ -12,7 +12,7 @@ function FavoriteCard({ city }) {
 
   useEffect(() => {
     weather.fetchWeather(city);
-  }, []);
+  }, [city.latitude, city.longitude, weather.fetchWeather]);
 
   const info = weather.status === "success"
     ? getWeatherInfo(weather.data.current.weather_code, weather.data.current.is_day)
@@ -29,7 +29,13 @@ function FavoriteCard({ city }) {
       </div>
       {weather.status === "loading" && <div className="favorite-loading"><div className="skeleton" /></div>}
       {weather.status === "success" && (
-        <Link to={`/?city=${encodeURIComponent(city.name)}&lat=${city.latitude}&lon=${city.longitude}`}>
+        <Link to={`/?${new URLSearchParams({
+          city: city.name,
+          lat: String(city.latitude),
+          lon: String(city.longitude),
+          ...(city.admin1 ? { region: city.admin1 } : {}),
+          ...(city.country ? { country: city.country } : {}),
+        })}`}>
           <span className="favorite-emoji">{info.emoji}</span>
           <strong>{formatTemp(weather.data.current.temperature_2m, unit)}</strong>
           <span>{info.label}</span>

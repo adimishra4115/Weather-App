@@ -10,6 +10,7 @@ function SearchBar({ onSelect }) {
   const debouncedQuery = useDebounce(query, 400);
   const wrapperRef = useRef(null);
   const inputRef = useRef(null);
+  const skipNextSearch = useRef(false);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -17,6 +18,15 @@ function SearchBar({ onSelect }) {
 
   useEffect(() => {
     let active = true;
+    if (skipNextSearch.current) {
+      skipNextSearch.current = false;
+      setSuggestions([]);
+      setOpen(false);
+      return () => {
+        active = false;
+      };
+    }
+
     async function loadSuggestions() {
       if (debouncedQuery.trim().length < 2) {
         setSuggestions([]);
@@ -49,7 +59,9 @@ function SearchBar({ onSelect }) {
   }, []);
 
   function selectCity(city) {
+    skipNextSearch.current = true;
     setQuery(city.name);
+    setSuggestions([]);
     setOpen(false);
     onSelect(city);
   }
@@ -81,7 +93,10 @@ function SearchBar({ onSelect }) {
         aria-controls="city-suggestions"
         value={query}
         placeholder="Search city..."
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          skipNextSearch.current = false;
+          setQuery(event.target.value);
+        }}
         onFocus={() => suggestions.length > 0 && setOpen(true)}
         onKeyDown={handleKeyDown}
       />

@@ -17,6 +17,7 @@ function Home() {
   const [recent, setRecent] = useLocalStorage("recent-searches", []);
   const [locationMessage, setLocationMessage] = useState("");
   const [locating, setLocating] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   const rememberCity = useCallback((city) => {
     setRecent((current) => [
@@ -30,25 +31,33 @@ function Home() {
   const handleSelectCity = useCallback((city) => {
     rememberCity(city);
     setLocationMessage("");
-    setSearchParams({
+    const params = {
       city: city.name,
       lat: String(city.latitude),
       lon: String(city.longitude),
-    });
-    weather.fetchWeather(city);
-  }, [rememberCity, setSearchParams, weather.fetchWeather]);
+    };
+    if (city.admin1) params.region = city.admin1;
+    if (city.country) params.country = city.country;
+    setSearchParams(params);
+  }, [rememberCity, setSearchParams]);
 
   useEffect(() => {
     const name = searchParams.get("city");
     const lat = Number(searchParams.get("lat"));
     const lon = Number(searchParams.get("lon"));
     if (name && Number.isFinite(lat) && Number.isFinite(lon)) {
-      const city = { name, latitude: lat, longitude: lon };
+      const city = {
+        name,
+        admin1: searchParams.get("region") || "",
+        country: searchParams.get("country") || "",
+        latitude: lat,
+        longitude: lon,
+      };
       weather.fetchWeather(city);
     }
-  }, [searchParams, weather.fetchWeather]);
+  }, [searchParams, weather.fetchWeather, retryCount]);
 
-  function useLocation() {
+  function handleUseMyLocation() {
     if (!navigator.geolocation) {
       setLocationMessage("Location services are not available in this browser.");
       return;
@@ -88,12 +97,14 @@ function Home() {
       <div className="search-section">
         <div className="search-controls">
           <SearchBar onSelect={handleSelectCity} />
-          <button type="button" className="location-button" onClick={useLocation} disabled={locating} aria-label="Use my location">
+          <button type="button" className="location-button" onClick={handleUseMyLocation} disabled={locating} aria-label="Use my location">
             📍 {locating ? "Finding..." : "Use my location"}
           </button>
         </div>
         {locationMessage && <div className="location-message" role="alert">{locationMessage}</div>}
-        {weather.status === "idle" && <RecentSearches onSelect={handleSelectCity} />}
+        {weather.status === "idle" && (
+          <RecentSearches recent={recent} onClear={() => setRecent([])} onSelect={handleSelectCity} />
+        )}
       </div>
 
       {weather.status === "loading" && <Loader />}
@@ -102,7 +113,7 @@ function Home() {
           <strong>Weather unavailable</strong>
           <p>{weather.error}</p>
           {weather.city && (
-            <button type="button" onClick={() => weather.fetchWeather(weather.city)}>Retry</button>
+            <button type="button" onClick={() => setRetryCount((count) => count + 1)}>Retry</button>
           )}
         </div>
       )}

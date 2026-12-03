@@ -1,4 +1,3 @@
-import { useSettings } from "../context/SettingsContext.jsx";
 import { formatLocalTime } from "../utils/format.js";
 
 function WeatherDetails({ data }) {

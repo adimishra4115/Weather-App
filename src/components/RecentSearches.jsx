@@ -1,14 +1,10 @@
-import useLocalStorage from "../hooks/useLocalStorage.js";
-
-function RecentSearches({ onSelect }) {
-  const [recent, setRecent] = useLocalStorage("recent-searches", []);
-
+function RecentSearches({ recent, onClear, onSelect }) {
   if (recent.length === 0) return null;
   return (
     <div className="recent-searches">
       <div className="recent-heading">
         <span>Recent searches</span>
-        <button type="button" onClick={() => setRecent([])}>Clear</button>
+        <button type="button" onClick={onClear}>Clear</button>
       </div>
       <div className="recent-chips">
         {recent.map((city) => (
